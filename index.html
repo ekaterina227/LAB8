@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apps — Мы Вам поможем</title>
+    <!-- Библиотека animate.css (подключается из интернета, с CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Свои стили подключаем ПОСЛЕ библиотеки -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="header__logo">
+                <img src="img/logo.png" alt="Apps">
+            </a>
+
+            <div class="header__inner">
+                <div class="header__content">
+                    <!-- ANIMATE.CSS №1: заголовок выезжает слева -->
+                    <h1 class="header__title animate__animated animate__fadeInLeft">Мы Вам поможем, даже если Вы этого не хотите!</h1>
+                    <p class="header__text">
+                        Наша компания сама создаст для Вас дизайн, нарисует картинки и напишет код.
+                        Вам останется только оплатить счета! &#128562;
+                    </p>
+                    <a href="#order" class="btn header__btn">Готов заказать...</a>
+                </div>
+                <!-- ANIMATE.CSS №2: телефон «впрыгивает» справа -->
+                <img src="img/header-img.png" alt="Смартфон с открытым приложением" class="header__img animate__animated animate__bounceInRight">
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="title features__title">
+                    Что Вам необходимо?
+                    <img src="img/f6.png" alt="" class="title__icon">
+                </h2>
+
+                <div class="features__list">
+                    <div class="feature">
+                        <img src="img/f3.png" alt="Карандаш и линейка" class="feature__icon">
+                        <h3 class="feature__title">Что-то важное!</h3>
+                        <p class="feature__text">Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                    </div>
+                    <div class="feature">
+                        <img src="img/f4.png" alt="Воздушный шар" class="feature__icon">
+                        <h3 class="feature__title">А может быть это?</h3>
+                        <p class="feature__text">Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                    </div>
+                    <div class="feature">
+                        <img src="img/f5.png" alt="Флажок" class="feature__icon">
+                        <h3 class="feature__title">Возможно, и это тоже!!!</h3>
+                        <p class="feature__text">Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="order" id="order">
+            <div class="container">
+                <h2 class="title order__title">Форма заказа обратного звонка</h2>
+
+                <!-- Проверка полей только атрибутами HTML5 -->
+                <form class="order__form" id="callForm" action="#" method="post">
+                    <input type="text" name="name" placeholder="Ваше имя (не 'admin123')" class="order__input"
+                           required minlength="2" maxlength="30" pattern="[A-Za-zА-Яа-яЁё \-]+" title="Только буквы, пробел и дефис">
+                    <input type="email" name="email" placeholder="E-mail (рабочий, не info@mail.ru)" class="order__input"
+                           required pattern="(?!info@mail\.ru$)[^@ ]+@[^@ ]+\.[^@ ]+" title="Ваш личный адрес, например ivan@company.ru">
+                    <input type="tel" name="phone" placeholder="Телефон (мы не спамим, честно!)" class="order__input"
+                           required pattern="\+7[0-9]{10}" title="Формат: +7 и 10 цифр">
+                    <textarea name="message" placeholder="Расскажите о вашей IT-боли: Excel, бумажки, хаос?" class="order__input order__textarea"
+                              required minlength="10" maxlength="300"></textarea>
+                    <p id="counter" class="counter">Символов: 0 из 300</p>
+                    <button type="submit" class="btn order__btn">Спасите мой бизнес!</button>
+                </form>
+                <div id="callResult" class="result" hidden></div>
+            </div>
+        </section>
+
+        <!-- Вторая форма: проверка на чистом JavaScript (novalidate отключает проверку браузера) -->
+        <section class="order consult">
+            <div class="container">
+                <h2 class="title order__title">Запись на бесплатную консультацию</h2>
+
+                <form class="order__form" id="consultForm" novalidate>
+                    <input type="text" name="fio" placeholder="Фамилия и имя" class="order__input">
+                    <p class="error" data-for="fio"></p>
+
+                    <input type="email" name="email" placeholder="E-mail" class="order__input">
+                    <p class="error" data-for="email"></p>
+
+                    <label>Дата консультации</label>
+                    <input type="date" name="date" class="order__input">
+                    <p class="error" data-for="date"></p>
+
+                    <input type="number" name="staff" placeholder="Сколько сотрудников в компании?" class="order__input">
+                    <p class="error" data-for="staff"></p>
+
+                    <select name="topic" class="order__input">
+                        <option value="">Выберите тему</option>
+                        <option>Сайт</option>
+                        <option>Мобильное приложение</option>
+                        <option>Дизайн</option>
+                    </select>
+                    <p class="error" data-for="topic"></p>
+
+                    <label><input type="checkbox" name="agree"> Согласен на обработку данных</label>
+                    <p class="error" data-for="agree"></p>
+
+                    <button type="submit" class="btn order__btn">Записаться</button>
+                </form>
+                <div id="consultResult" class="result" hidden></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; Все на этом сайте защищено</p>
+        <p>БагФикс.ру - Чиним то, что другие сломали (и то, что сломали сами)</p>
+        <button type="button" id="colorBtn" class="btn footer__btn">Сменить цвет шапки</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
